@@ -1,6 +1,6 @@
 import copy
 
-from django.contrib.gis.db.models import GeometryField
+from django.contrib.gis.db.models import GeometryField, RasterField
 from django.contrib.gis.db.models.sql import AreaField, DistanceField
 from django.test import SimpleTestCase
 
@@ -54,3 +54,16 @@ class GeometryFieldTests(SimpleTestCase):
                 "tolerance": 0.01,
             },
         )
+
+
+class RasterFieldTests(SimpleTestCase):
+    def test_deconstruct_editable(self):
+        field = RasterField()
+        *_, kwargs = field.deconstruct()
+        self.assertNotIn("editable", kwargs)
+        field = RasterField(editable=False)
+        *_, kwargs = field.deconstruct()
+        self.assertNotIn("editable", kwargs)
+        field = RasterField(editable=True)
+        *_, kwargs = field.deconstruct()
+        self.assertIs(kwargs["editable"], True)
