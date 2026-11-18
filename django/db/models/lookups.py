@@ -302,7 +302,7 @@ class FieldGetDbPrepValueIterableMixin(FieldGetDbPrepValueMixin):
         sql, params = zip(
             *(
                 self.resolve_expression_parameter(compiler, connection, sql, param)
-                for sql, param in zip(*pre_processed)
+                for sql, param in zip(*pre_processed, strict=True)
             )
         )
         params = itertools.chain.from_iterable(params)
@@ -555,7 +555,8 @@ class Range(FieldGetDbPrepValueIterableMixin, BuiltinLookup):
     lookup_name = "range"
 
     def get_rhs_op(self, connection, rhs):
-        return "BETWEEN %s AND %s" % (rhs[0], rhs[1])
+        start, end = rhs
+        return "BETWEEN %s AND %s" % (start, end)
 
 
 @Field.register_lookup

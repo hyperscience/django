@@ -110,6 +110,7 @@ class UUID(models.Model):
 
 class JSONFieldModel(models.Model):
     data = models.JSONField(null=True)
+    name = models.CharField(max_length=128, default="")
 
     class Meta:
         required_db_features = {"supports_json_field"}
