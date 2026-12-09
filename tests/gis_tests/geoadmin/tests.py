@@ -68,7 +68,7 @@ class GeoAdminTest(TestCase):
         self.assertIs(has_changed(initial, data_changed), True)
 
     def test_raster_lookup_not_allowed(self):
-        geoadmin = self.admin_site.get_model_admin(City)
+        geoadmin = self.admin_site._registry[City]
         request = RequestFactory().get("/city/", data={"point": "/vsicurl/someurl"})
         request.user = self.user
         msg = "Cannot use object '/vsicurl/someurl' for a spatial lookup parameter."
